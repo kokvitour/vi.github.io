@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOKNAPRITER - សេវាកម្ម និងគ្រឿងបន្លាស់ព្រីនធ័រគ្រប់ប្រភេទ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Kantumruy Pro & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0B192C',
+                            900: '#1E3E62',
+                        },
+                        cyan: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        },
+                        accent: '#FF6500'
+                    },
+                    fontFamily: {
+                        sans: ['Kantumruy Pro', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0B192C 0%, #1E3E62 60%, #000000 100%);
+        }
+        .toast-slide {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-32 opacity-0 toast-slide bg-slate-900 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center space-x-3 border-l-4 border-cyan-500 max-w-sm">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-cyan-400 text-xl"></i>
+        <div>
+            <h4 id="toast-title" class="font-bold text-sm">ជោគជ័យ! Success</h4>
+            <p id="toast-msg" class="text-xs text-slate-300">ប្រតិបត្តិការត្រូវបានផ្ញើដោយជោគជ័យ។</p>
+        </div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a src href="#" class="flex items-center space-x-3 group">
+                    <img 
+                src="photo/logo.jpg" 
+                 alt="SOKNAPRINTER Logo" 
+                class="w-12 h-12 rounded-xl object-contain bg-white p-1 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform"
+    >
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-600 to-navy-900 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-print text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-navy-800 block leading-none">SOKNAPRINTER</span>
+                        <span class="text-xs font-semibold text-cyan-600 tracking-wider">សុខណាព្រីនធ័រ • Sales & Repair</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-5 text-sm font-medium"><br>
+                    <a href="#home" class="text-slate-700 hover:text-cyan-600 transition-colors py-2">ទំព័រដើម / Home</a>
+                    <a href="#products" class="text-slate-700 hover:text-cyan-600 transition-colors py-2">ផលិតផល / Products</a>
+                    <a href="#services" class="text-slate-700 hover:text-cyan-600 transition-colors py-2">សេវាកម្ម / Services</a>
+                    <a href="#rental-calc" class="text-slate-700 hover:text-cyan-600 transition-colors py-2">ជួល & គណនា / Rental & Price</a>
+                    <a href="#about" class="text-slate-700 hover:text-cyan-600 transition-colors py-2">អំពីយើង / About Us</a>
+                </nav>
+
+                <!-- Quick Call Action Button & Mobile Toggle -->
+                <div class="flex items-center space-x-4">
+                    <a href="tel:012345678" class="hidden sm:inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-cyan-500/30 transition-all text-sm">
+                        <i class="fa-solid fa-phone-volume animate-pulse"></i>
+                        <span>071 858 8362 / 071 858 362</span>
+                    </a>
+                    
+                    <!-- Mobile Hamburger Button -->
+                    <button id="menu-btn" class="lg:hidden p-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-600">ទំព័រដើម / Home</a>
+            <a href="#products" class="mobile-nav-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-600">ផលិតផល / Products</a>
+            <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-600">សេវាកម្ម / Services</a>
+            <a href="#rental-calc" class="mobile-nav-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-600">ជួល & គណនា / Rental & Price</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-600">អំពីយើង / About Us</a>
+            <div class="pt-2">
+                <a href="tel:012345678" class="w-full flex justify-center items-center space-x-2 bg-cyan-600 text-white font-semibold py-3 rounded-xl shadow">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>ទាក់ទងផ្ទាល់ 071 858 8362</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="home" class="relative hero-gradient text-white py-16 lg:py-28 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-sm font-medium">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            <span>ដៃគូទំនុកចិត្តផ្នែកព្រីនធ័រ និងសម្ភារៈរោងពុម្ភ</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                            មជ្ឈមណ្ឌលលក់ ជួល និងជួសជុល<br class="hidden sm:inline">
+                        
+                        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight" class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-300">ម៉ាស៊ីនព្រីន & សម្ភារៈរោងពុម្ភ</h1>
+                        </h1>
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            SOKNAPRINTER ផ្តល់ជូននូវម៉ាស៊ីនព្រីនធ័រគ្រប់ប្រភេទ (Canon, Epson, HP,) សេវាកម្មជួលម៉ាស៊ីនព្រីនធំ/តូច ទឹកថ្នាំ/ទូណឺ (Ink & Toner) និងគ្រឿងបន្លាស់រោងពុម្ភប្រកបដោយគុណភាពខ្ពស់ និងតម្លៃសមរម្យបំផុត។
+                        </p>
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center space-x-2">
+                                <span>មើលផលិតផល / View Products</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <button onclick="openInquiryModal('សេវាជួសជុល / Repair Request')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-white font-semibold border border-slate-600 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-wrench text-cyan-400"></i>
+                                <span>ទាក់ទងជួសជុល / Repair Request</span>
+                            </button>
+                        </div>
+                        <!-- Key Stats Highlights -->
+                        <div class="pt-8 border-t border-slate-700/60 grid grid-cols-3 gap-4 text-center lg:text-left">
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-cyan-400">100%</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">ផលិតផលចិន និងជប៉ុនសុទ្ធ</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-cyan-400">10+</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">បទពិសោធន៍ច្រើនឆ្នាំ</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-cyan-400">24/7</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">សេវាថែទាំ & បច្ចេកទេស</p>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <!-- Right Hero Interactive Graphic -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 opacity-30 blur-xl"></div>
+                            <div class="relative bg-slate-900 border border-slate-700/80 rounded-3xl p-6 shadow-2xl text-slate-200">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <span class="text-xs font-mono text-cyan-400">SOKNAPRINTER Live System</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fa-solid fa-print text-3xl text-cyan-400"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">ម៉ាស៊ីនព្រីនអាជីវកម្ម / Multifunction</h4>
+                                                <p class="text-xs text-slate-400">Epson, Canon, HP</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded font-medium">មានក្នុងស្តុក</span>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fa-solid fa-droplet text-3xl text-blue-400"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">ទឹកថ្នាំ & ទូណឺ / Original Ink & Toner</h4>
+                                                <p class="text-xs text-slate-400">High quality printing outputs</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-1 rounded font-medium">តម្លៃពិសេស</span>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fa-solid fa-clock-rotate-left text-3xl text-orange-400"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-white">ជួលម៉ាស៊ីនព្រីន / Monthly Rental</h4>
+                                                <p class="text-xs text-slate-400">ឥតគិតថ្លៃសេវាជួសជុល និងថែទាំ</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-1 rounded font-medium">ចាប់ពី $80/ខែ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-cyan-600 uppercase tracking-widest mb-2">សេវាកម្មរបស់យើង / OUR SERVICES</h2>
+                    <p class="text-3xl font-extrabold text-navy-800 sm:text-4xl">ដំណោះស្រាយពេញលេញសម្រាប់តម្រូវការម៉ាស៊ីនព្រីន</p><br>
+                    <p class="text-3xl font-extrabold text-navy-800 sm:text-4xl">និងសម្ភាៈរោងពុម្ភ</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 hover:-translate-y-1.5 group">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-800 mb-3">លក់ម៉ាស៊ីនព្រីន<br><span class="text-sm text-slate-500 font-normal">Printer Sales</span></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            មានលក់ម៉ាស៊ីនព្រីនធំ/តូច laser, inkjet, A3/A4 ម៉ាក Canon, Epson, HP ថ្មី ន។
+                        </p>
+                        <button onclick="openInquiryModal('លក់ម៉ាស៊ីនព្រីន / Printer Sales')" class="inline-flex items-center text-sm font-semibold text-cyan-600 hover:text-navy-800 transition-colors">
+                            <span>សាកសួរព័ត៌មាន</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 hover:-translate-y-1.5 group">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-800 mb-3">សេវាជួលម៉ាស៊ីន<br><span class="text-sm text-slate-500 font-normal">Printer Rental</span></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            សេវាជួលម៉ាស៊ីនព្រីនធំ និងកូពីសម្រាប់ក្រុមហ៊ុន អង្គការ សាលារៀន ជាមួយការថែទាំ និងប្តូរទឹកថ្នាំហ្វ្រី។
+                        </p>
+                        <a href="#rental-calc" class="inline-flex items-center text-sm font-semibold text-cyan-600 hover:text-navy-800 transition-colors">
+                            <span>គណនាតម្លៃជួល</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 hover:-translate-y-1.5 group">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-800 mb-3">ជួសជុល & ថែទាំ<br><span class="text-sm text-slate-500 font-normal">Repair & Service</span></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            ទទួលជួសជុលម៉ាស៊ីនព្រីន Model (Canon,Epson,HP)ដោយជាងជំនាញ ឆាប់រហ័ស ធានាគុណភាព និងមានសេវាដល់ទីកន្លែង ។
+                        </p>
+                        <button onclick="openInquiryModal('សេវាជួសជុល / Repair Request')" class="inline-flex items-center text-sm font-semibold text-cyan-600 hover:text-navy-800 transition-colors">
+                            <span>កក់សេវាជួសជុល</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 hover:-translate-y-1.5 group">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-800 mb-3">សម្ភារៈរោងពុម្ភ<br><span class="text-sm text-slate-500 font-normal">Printing Supplies</span></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            ផ្គត់ផ្គង់ទឹកថ្នាំ ទូណឺ (Toner) ក្រដាសព្រីនគ្រប់ទំហំ ម៉ាស៊ីនអ៊ុត និងគ្រឿងបន្លាស់រោងពុម្ភគ្រប់មុខ។
+                        </p>
+                        <a href="#products" class="inline-flex items-center text-sm font-semibold text-cyan-600 hover:text-navy-800 transition-colors">
+                            <span>មើលសម្ភារៈទាំងអស់</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase Section -->
+        <section id="products" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyan-600 uppercase tracking-widest mb-2">ផលិតផលរបស់យើង / PRODUCT CATALOG</h2>
+                        <p class="text-3xl font-extrabold text-navy-800">ផលិតផល និងគ្រឿងបន្លាស់ពេញនិយម</p>
+                    </div>
+
+                    <!-- Product Filter Buttons -->
+                    <div class="mt-6 md:mt-0 flex flex-wrap gap-2" id="filter-container">
+                        <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-navy-800 text-white transition-all">ទាំងអស់ / All</button>
+                        <button onclick="filterProducts('printer')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">ម៉ាស៊ីនព្រីន / Printers</button>
+                        <button onclick="filterProducts('toner')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">ទឹកថ្នាំ/ទូណឺ / Toner & Ink</button>
+                        <button onclick="filterProducts('paper')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">សម្ភារៈរោងពុម្ភ / Supplies</button>
+                    </div>
+                </div>
+
+                <!-- Products Grid Container -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                    <!-- Product Item 1: Canon PIXMA MegaTank All-in-One Printer -->
+                    <div class="product-item printer bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-cyan-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">POPULAR</span>
+                                <img src="photo/3010.png" alt="Canon PIXMA MegaTank All-in-One Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Canon MegaTank</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Canon PIXMA MegaTank G3010</h3>
+                            <p class="text-xs text-slate-500 mt-1">មុខងារ (Prin,Scan,Copy,Wi-Fi) រួមបញ្ចូលជាមួយទឹកថ្នាំ Canon 790 Full Ink Set (PGBK, C, M, Y) ព្រីនបានត្រឹមខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$160.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon PIXMA MegaTank G3010')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 2: Epson EcoTank Photo Printer -->
+                    <div class="product-item printer bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">PHOTO PRINTER</span>
+                                <img src="photo/a18460-productpicture-hires-en-int-ecotank_l8050_05_dimensions_and_contents_eu_2000x2000px.webp" alt="Epson EcoTank Photo Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Epson EcoTank</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Epson EcoTank L8050  Photo Printer</h3>
+                            <p class="text-xs text-slate-500 mt-1">ប្រព័ន្ធទឹកថ្នាំ 6 ពណ៌សម្រាប់ព្រីនរូបថតច្បាស់គុណភាពខ្ពស់ ហើយមានជាមួយនិងTray Card និងមានដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$280.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Epson EcoTank Photo Printer')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 3: Canon MAXIFY GX Series Business Printer -->
+                    <div class="product-item printer bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">HEAVY DUTY</span>
+                                <img src="photo/2010.png" alt="Canon MAXIFY GX Series Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Canon PIXMA MegaTank</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Canon PIXMA MegaTank G2010</h3>
+                            <p class="text-xs text-slate-500 mt-1">មុខងារ (Prin,Scan,Copy,) រួមបញ្ចូលជាមួយទឹកថ្នាំ Canon 790 Full Ink Set (PGBK, C, M, Y) ព្រីនបានត្រឹមខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$130.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon MAXIFY GX Series')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 4: Canon MegaTank 6-Color Photo Printer -->
+                    <div class="product-item printer toner bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">6-COLOR INK</span>
+                                <img src="photo/670.png" alt="Canon MegaTank 6-Color Ink Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Canon MegaTank</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Canon MegaTank G670 6-Color Photo Printer</h3>
+                            <p class="text-xs text-slate-500 mt-1">ថែមជូនឈុតទឹកថ្នាំ Canon GI 73 Complete Set (GY, BK, R, C, M, Y),(Print,Scan,Copy,Wi-Fi),ព្រីនដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$280.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon MegaTank 6-Color Photo Printer')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 5: Canon PIXMA Wireless MegaTank Printer -->
+                    <div class="product-item printer toner bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">BEST VALUE</span>
+                                <img src="photo/3170.jfif" alt="Canon PIXMA Wireless MegaTank Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Epson EcoTank M3170</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Epson EcoTank M3170 (Black And White</h3>
+                            <p class="text-xs text-slate-500 mt-1">ភ្ជាប់មកជាមួយទឹកថ្នាំច្បាស់ខ្ពស់ ink 005 (Black & White)(Print,Scan,Copy,Wi-Fi,ADF,Double plext),ព្រីនដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$270.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon PIXMA Wireless MegaTank')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 6: Double A Paper & Printing Supplies -->
+                    <div class="product-item paper bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <i class="fa-solid fa-scroll text-6xl text-cyan-600"></i>
+                                <img src="photo/upm75gms.jpg">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Paper & Media</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">UPM A4 (75gsm)</h3>
+                            <p class="text-xs text-slate-500 mt-1">១កេសមាន ៥រ៉ាម (៥០០សន្លឹក/រ៉ាម) - ក្រដាសសស្អាត គុណភាពខ្ពស់</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$14.50</span>
+                            </div>
+                            <button onclick="openInquiryModal('Double A Paper A4')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-item printer toner bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">BEST VALUE</span>
+                                <img src="photo/hp136w.webp" alt="Canon PIXMA Wireless MegaTank Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Hp laser MFP 136W</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1"> Hp laser MFP 136W (Black And White</h3>
+                            <p class="text-xs text-slate-500 mt-1">ភ្ជាប់មកជាមួយToner 110A (Black & White)(Print,Scan,Copy,Wi-Fi,ADF,),ព្រីនដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$160.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon PIXMA Wireless MegaTank')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-item printer toner bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">BEST VALUE</span>
+                                <img src="photo/108w.jfif" alt="Canon PIXMA Wireless MegaTank Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Hp Laser 108w</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Hp Laser 108w (Black And White</h3>
+                            <p class="text-xs text-slate-500 mt-1">ភ្ជាប់មកជាមួយទឹកថ្នាំច្បាស់ខ្ពស់ ink 005 (Black & White)(Only Print,Wi-Fi),ព្រីនដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$120.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon PIXMA Wireless MegaTank')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-item printer toner bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative bg-white rounded-xl p-4 mb-4 text-center border border-slate-100 overflow-hidden flex items-center justify-center h-64">
+                                <span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">BEST VALUE</span>
+                                <img src="photo/l3210.webp" alt="Canon PIXMA Wireless MegaTank Printer" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <span class="text-xs font-bold text-cyan-600 uppercase">Epson EcoTank L3210</span>
+                            <h3 class="font-bold text-navy-800 text-base mt-1">Epson EcoTank L3210 (Black & Color</h3>
+                            <p class="text-xs text-slate-500 mt-1">ភ្ជាប់មកជាមួយទឹកថ្នាំច្បាស់ខ្ពស់ ink 003 (Black & Color)(Print,Scan,Copy,),ព្រីនដល់ខ្នាតA4</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block">តម្លៃ / Price</span>
+                                <span class="text-lg font-black text-navy-800">$135.00</span>
+                            </div>
+                            <button onclick="openInquiryModal('Canon PIXMA Wireless MegaTank')" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center space-x-1 shadow-md">
+                                <span>ទិញ / Buy</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Interactive Rental Calculator Section -->
+        <section id="rental-calc" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-cyan-400 font-bold text-sm tracking-widest uppercase">RENTAL ESTIMATOR</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                            គណនាតម្លៃសេវាជួលម៉ាស៊ីនព្រីន<br>
+                            <span class="text-cyan-400">តាមតម្រូវការជាក់ស្តែង</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            លោកអ្នកអាចជ្រើសរើសប្រភេទម៉ាស៊ីនព្រីន និងរយៈពេលជួល ដើម្បីទទួលបានការប៉ាន់ប្រមាណតម្លៃជាបឋម។ សេវាជួលរបស់យើងរួមបញ្ចូលទាំងការថែទាំ ជួសជុល និងផ្គត់ផ្គង់ទឹកថ្នាំដោយឥតគិតថ្លៃ!
+                        </p>
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center space-x-3 text-slate-300 text-sm">
+                                <i class="fa-solid fa-check-circle text-cyan-400"></i>
+                                <span>ឥតគិតថ្លៃសេវាជួសជុល និងគ្រឿងបន្លាស់</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-slate-300 text-sm">
+                                <i class="fa-solid fa-check-circle text-cyan-400"></i>
+                                <span>ផ្តល់ជូនទឹកថ្នាំ/ធុននើប្រើប្រាស់រៀងរាល់ខែ</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-slate-300 text-sm">
+                                <i class="fa-solid fa-check-circle text-cyan-400"></i>
+                                <span>ប្តូរម៉ាស៊ីនថ្មីជូនភ្លាមៗ បើមានបញ្ហាបច្ចេកទេស</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Card Component -->
+                    <div class="lg:col-span-7 bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-700 shadow-2xl">
+                        <form id="calculator-form" onsubmit="handleCalculatorSubmit(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-300 mb-2">១. ជ្រើសរើសប្រភេទម៉ាស៊ីនព្រីន / Select Printer Type</label>
+                                <select id="calc-type" onchange="calculateRentalPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="35">ម៉ាស៊ីនព្រីន A4 Inkjet / Desktop (ចាប់ពី $35/ខែ)</option>
+                                    <option value="60">ម៉ាស៊ីនព្រីន A4 Black/White Laser Heavy Duty (ចាប់ពី $60/ខែ)</option>
+                                    <option value="90">ម៉ាស៊ីនព្រីន A3 Color Inkjet/Laser (ចាប់ពី $90/ខែ)</option>
+                                    <option value="150">ម៉ាស៊ីន Photocopier Ricoh/Canon A3 Multifunction (ចាប់ពី $150/ខែ)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-300 mb-2">២. ចំនួនខែដែលត្រូវជួល / Duration (Months)</label>
+                                    <input type="number" id="calc-months" min="1" max="36" value="6" oninput="calculateRentalPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-300 mb-2">៣. ចំនួនម៉ាស៊ីន / Quantity</label>
+                                    <input type="number" id="calc-qty" min="1" max="20" value="1" oninput="calculateRentalPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500">
+                                </div>
+                            </div>
+
+                            <!-- Calculation Display Box -->
+                            <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-slate-400 block">តម្លៃប៉ាន់ប្រមាណសរុប / Estimated Total</span>
+                                    <span id="calc-total-price" class="text-3xl font-black text-cyan-400">$210.00</span>
+                                    <span id="calc-monthly-rate" class="text-xs text-slate-400 block">($35.00 / ខែ)</span>
+                                </div>
+                                <i class="fa-solid fa-calculator text-4xl text-slate-700"></i>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all text-center">
+                                ផ្ញើសំណើជួលម៉ាស៊ីន / Submit Rental Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us & Testimonials -->
+        <section id="about" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-sm font-bold text-cyan-600 uppercase tracking-widest mb-2">ហេតុអ្វីជ្រើសរើសយើង / WHY CHOOSE US</h2>
+                    <p class="text-3xl font-extrabold text-navy-800">គុណតម្លៃ សីលធម៍ និងការប្តេជ្ញាចិត្តរបស់ SOKNAPRINTER</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-800 text-lg mb-2">ធានាគុណភាព ១០០%</h3>
+                        <p class="text-slate-600 text-sm">ផលិតផល និងគ្រឿងបន្លាស់ទាំងអស់មានការធានាត្រឹមត្រូវចេញពីរោងចក្រផ្ទាល់។</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-800 text-lg mb-2">សេវាកម្មរហ័សទាន់ចិត្ត</h3>
+                        <p class="text-slate-600 text-sm">ក្រុមការងារបច្ចេកទេសចុះជួយដោះស្រាយបញ្ហាដល់ទីកន្លែងក្នុងរយៈពេលយ៉ាងលឿន។</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-800 text-lg mb-2">តម្លៃសមរម្យបំផុត</h3>
+                        <p class="text-slate-600 text-sm">ផ្តល់ជូនតម្លៃពិសេសសម្រាប់អាជីវកម្ម រោងពុម្ភ សាលារៀន និងអង្គការនានា។</p>
+                    </div>
+                </div>
+
+                <!-- Customer Testimonial Cards -->
+                <div class="bg-navy-900 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden">
+                    <div class="max-w-3xl mx-auto text-center space-y-6">
+                        <div class="text-amber-400 text-xl space-x-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-lg sm:text-xl italic font-light text-slate-200 leading-relaxed">
+                            "ក្រុមហ៊ុនយើងខ្ញុំបានជួលម៉ាស៊ីនព្រីនពី SOKNAPRINTER ជាង ២ឆ្នាំមកហើយ។ សេវាកម្មល្អមែនទែន ពេលម៉ាស៊ីនមានបញ្ហា ជាងមកមើលភ្លាមៗ ហើយទឹកថ្នាំមិនដែលខ្វះឡើយ។ ណែនាំជាពិសេស!"
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-cyan-400">លោក ចាន់ សុភ័ក្រ</h4>
+                            <p class="text-xs text-slate-400">ប្រធានផ្នែករដ្ឋបាល - ក្រុមហ៊ុន អេកូ មេឌៀ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-800 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-print text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">SOKNAPRINTER</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        សុខណាព្រីនធ័រ - ជំនាញលក់ ជួល និងជួសជុលម៉ាស៊ីនព្រីន ព្រមទាំងផ្គត់ផ្គង់សម្ភារៈរោងពុម្ភគ្រប់ប្រភេទនៅកម្ពុជា។
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cyan-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cyan-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-cyan-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">តំណភ្ជាប់លឿន / Quick Links</h3>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#home" class="hover:text-cyan-400 transition-colors">ទំព័រដើម / Home</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">ផលិតផល / Product Catalog</a></li>
+                        <li><a href="#services" class="hover:text-cyan-400 transition-colors">សេវាកម្ម / Services</a></li>
+                        <li><a href="#rental-calc" class="hover:text-cyan-400 transition-colors">គណនាតម្លៃជួល / Rental Calculator</a></li>
+                        <li><a href="#about" class="hover:text-cyan-400 transition-colors">អំពីយើង / About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Products Categories -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">ប្រភេទផលិតផល / Categories</h3>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">ម៉ាស៊ីនព្រីន Color Inkjet</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">ម៉ាស៊ីនព្រីន Laser Jet</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">ម៉ាស៊ីន Photocopier ធំៗ</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">ទឹកថ្នាំ Genuine Ink & Toner</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition-colors">សម្ភារៈ និងក្រដាសរោងពុម្ភ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">ទំនាក់ទំនង / Contact Us</h3>
+                    <ul class="space-y-3 text-xs">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-cyan-400 mt-1"></i>
+                            <span> ផ្លូវ៧មករា, ភូមិជន្លង់, សង្កាត់សាលាកំរើក, ក្រុងសៀមរាប,ខេត្តសៀមរាប </span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-cyan-400"></i>
+                            <span>071 858 8362 / 071 858 8362</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-cyan-400"></i>
+                            <span>info@soknaprinter.com</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-clock text-cyan-400"></i>
+                            <span>ច័ន្ទ - សៅរ៍: 7:00 AM - 5:00 PM</span>
+                            <span>ចំពោះ ថ្ងៃអាទិត្យហាងបើកចាប់ពីម៉ោង: 7:00 AM - 11:00 AM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 SOKNAPRINTER. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">រចនាឡើងដោយក្តីស្រឡាញ់សម្រាប់អាជីវកម្មព្រីនធ័រ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Inquiry / Order Modal Popup -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 animate-fadeIn">
+            <!-- Modal Close Button -->
+            <button onclick="closeInquiryModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold text-cyan-600 uppercase">SOKNAPRINTER INQUIRY</span>
+                <h3 id="modal-item-title" class="text-xl font-bold text-navy-800 mt-1">ផ្ញើសំណើទាក់ទង</h3>
+                <p class="text-xs text-slate-500 mt-1">សូមបំពេញព័ត៌មានខាងក្រោម ក្រុមការងារនឹងទាក់ទងទៅវិញភ្លាមៗ</p>
+            </div>
+
+            <form onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                <input type="hidden" id="modal-product-name" value="">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ឈ្មោះរបស់អ្នក / Full Name *</label>
+                    <input type="text" required placeholder="ឧ. សុខ ជា" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">លេខទូរស័ព្ទ / Phone Number *</label>
+                    <input type="tel" required placeholder="ឧ. 012 345 678" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">សារ ឬសំណើបន្ថែម / Message</label>
+                    <textarea rows="3" placeholder="បញ្ជាក់ពីតម្រូវការ ឬទីតាំងរបស់អ្នក..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-600"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-cyan-600/30 transition-all text-sm">
+                        ផ្ញើសារឥឡូវនេះ / Send Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Mobile Navigation Toggle Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Product Catalog Filter Logic
+        function filterProducts(category) {
+            const items = document.querySelectorAll('.product-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-navy-800', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-navy-800', 'text-white');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Rental Calculator Function
+        function calculateRentalPrice() {
+            const pricePerMonth = parseFloat(document.getElementById('calc-type').value);
+            const months = parseInt(document.getElementById('calc-months').value) || 1;
+            const quantity = parseInt(document.getElementById('calc-qty').value) || 1;
+
+            const total = pricePerMonth * months * quantity;
+            document.getElementById('calc-total-price').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('calc-monthly-rate').innerText = `($${(pricePerMonth * quantity).toFixed(2)} / ខែ)`;
+        }
+
+        function handleCalculatorSubmit(event) {
+            event.preventDefault();
+            showToast('ជោគជ័យ! Success', 'សំណើគណនាតម្លៃជួលត្រូវបានផ្ញើ! ជាងនឹងទាក់ទងទៅលោកអ្នក។');
+        }
+
+        // Modal Functionalities​
+        function openInquiryModal(itemName) {
+            document.getElementById('modal-item-title').innerText = `សាកសួរពី: ${itemName}`;
+            document.getElementById('modal-product-name').value = itemName;
+            document.getElementById('inquiry-modal').classList.remove('hidden');
+        }
+
+        function closeInquiryModal() {
+            document.getElementById('inquiry-modal').classList.add('hidden');
+        }
+
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            closeInquiryModal();
+            showToast('ជោគជ័យ! Success', 'អរគុណសម្រាប់ការទាក់ទង! យើងខ្ញុំនឹងឆ្លើយតបយ៉ាងឆាប់រហ័ស។');
+        }
+
+        // Toast Notification Display Helper
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 4000);
+        }
+
+        // Initial Calculations on Load
+        window.onload = function() {
+            calculateRentalPrice();
+        };
+    </script>
+</body>
+</html>
